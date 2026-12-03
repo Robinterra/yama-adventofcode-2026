@@ -1,0 +1,181 @@
+namespace "Program"
+{
+    using "System";
+    using "System.Text";
+    using "System.IO";
+    using "System.Runtime";
+    using "System.Reflection";
+    using "System.Collections";
+    using "System.Runtime.IO";
+
+    public static class Program
+    {
+
+        public static int iterator;
+
+        static int main(Array array)
+        {
+            Program.iterator = 0;
+            Program.SaveJsonExample();
+            Program.LoadJsonExample();
+
+            ThreadPool pool = new ThreadPool();
+
+            Func<int, Any> delRun = Program.OtherThread;
+
+            &Thread newThread = pool.StartNewThread(null, delRun);
+            if (newThread is null)
+            {
+                Console.PrintLine("noooo");
+                return 1;
+            }
+
+            //newThread.Kill();
+
+            for (int i = 0; i < 100; i = i + 1)
+            {
+                Console.PrintLine("Main Thread");
+                if (pool is null) continue;
+                pool.Clean();
+            }
+
+            pool.Clean();
+
+            Console.PrintLine("Clean done Thread");
+
+            pool.Clean();
+
+            Console.PrintLine("sec clean");
+
+            return 0;
+        }
+
+        static int OtherThread(object data?)
+        {
+            for (int i = 0; i < 100; i = i + 1)
+            {
+                Console.PrintLine("Different Thread");
+            }
+            return 0;
+        }
+
+        static bool AddAEmployee(&List<Employee> employees)
+        {
+            Employee employee = new Employee();
+            employee.Id = Program.iterator;
+
+            int number = Program.iterator;
+            String idText = number.ToString();
+            String name = "Robin " + idText.Content;
+            employee.Name = name;
+
+            employees.Add(employee);
+
+            return true;
+        }
+
+        static int LoadJsonExample()
+        {
+            int fileflags = FileFlags.ReadOnly;
+            FileStream stream = new FileStream("output.json", fileflags);
+            stream.ReadNext();
+            ByteArray daten = stream.ReadToEnd();
+            RefString refstr = RefString.Pack(daten as string);
+
+            TypeInfo employeeType = typeof<DatenObject>;
+            JsonDeserilaizeResponse response = JsonSerializer.DeSerialize(refstr, employeeType);
+
+            daten = ~daten;
+
+            if (!response.IsSuccess)
+            {
+                String col = response.TokenNumber.ToString();
+                Console.Print(col.Content);
+                Console.PrintLine(response.Message)
+
+                return 1;
+            }
+
+            DatenObject datenObj = response.Result as DatenObject;
+            if (datenObj is null) return 2;
+
+            List<Employee> employees = datenObj.Employees;
+            if (employees is null) return 3;
+            for (int i = 0; i < employees.Length; i = i + 1)
+            {
+                &Employee employee = employees.Get(i);
+                if (employee is null) return 42;
+
+                Console.Print("Name: ");
+                Console.PrintLine(employee.Name.Content);
+            }
+
+            string msg = response.Message;
+
+            Console.PrintLine("Employees Deserialisert");
+
+            if (msg isnot null) Console.PrintLine(msg);
+
+            return 0;
+        }
+
+        static int SaveJsonExample()
+        {
+            List<Employee> employees = new List<Employee>();
+
+            for (int i = 0; i < 0x9; i = i + 1)
+            {
+                Program.iterator = i;
+                Program.AddAEmployee(employees);
+            }
+
+            DatenObject datenObject = new DatenObject();
+            datenObject.Employees = employees;
+
+            TypeInfo employeeType = typeof<DatenObject>;
+
+            int fileflags = FileFlags.ReadWrite;
+            fileflags = fileflags | FileFlags.Create;
+            fileflags = fileflags | FileFlags.Truncate;
+            FileStream stream = new FileStream("output.json", fileflags);
+            JsonSerializer.Serialize(stream, datenObject, employeeType);
+
+            Console.PrintLine("Employees Serialisert");
+
+            return 0;
+        }
+
+    }
+
+    public class Employee
+    {
+        public int Id;
+        public String Name;
+
+        public this new()
+        {
+
+        }
+
+        public this ~()
+        {
+
+        }
+    }
+
+    public class DatenObject
+    {
+        public List<Employee> Employees;
+
+        public this new()
+        {
+            return this;
+        }
+
+        public this ~()
+        {
+
+        }
+
+    }
+}
