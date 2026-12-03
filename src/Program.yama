@@ -14,8 +14,11 @@ namespace "Program"
 
         static int main(Array array)
         {
-            Day1 day1 = new Day1();
+            Console.PrintLine("Advent of Code 2026");
 
+            Console.PrintLine("================================");
+            Console.PrintLine("Day 1");
+            Day1 day1 = new Day1();
             int result = day1.Run();
 
             return 0;

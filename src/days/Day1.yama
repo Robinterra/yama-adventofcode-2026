@@ -78,6 +78,12 @@ namespace "Day1"
             result.secondHighNumber = 0;
             result.ThirdHighestCount = 0;
             result.thirdHighNumber = 0;
+            result.lowestCount = 1000;
+            result.lowNumber = 0;
+            result.secondLowestCount = 1000;
+            result.secondLowNumber = 0;
+            result.thirdLowestCount = 1000;
+            result.thirdLowNumber = 0;
             for (int i = 0; i < numbers.Size; i = i + 1)
             {
                 int number = (numbers.Data[i]) as int;
@@ -104,6 +110,42 @@ namespace "Day1"
                 {
                     result.ThirdHighestCount = newCount + 0;
                     result.thirdHighNumber = number + 0;
+                }
+            }
+
+            for (int j = 0; j < vorkommen.Size; j = j + 1)
+            {
+                int tmpLowestCount = 0;
+                int tmpLowNumber = 0;
+                int number = j + 0;
+                int currentCount = (vorkommen.Data[number]) as int;
+                if (currentCount == 0) continue;
+                if (currentCount < result.lowestCount)
+                {
+                    tmpLowestCount = result.lowestCount + 0;
+                    tmpLowNumber = result.lowNumber + 0;
+                    result.lowestCount = currentCount + 0;
+                    result.lowNumber = number + 0;
+                    currentCount = tmpLowestCount + 0;
+                    number = tmpLowNumber + 0;
+                }
+                bool isSecondLowest = currentCount < result.secondLowestCount;
+                isSecondLowest = isSecondLowest & (currentCount >= result.lowestCount);
+                if (isSecondLowest)
+                {
+                    tmpLowestCount = result.secondLowestCount + 0;
+                    tmpLowNumber = result.secondLowNumber + 0;
+                    result.secondLowestCount = currentCount + 0;
+                    result.secondLowNumber = number + 0;
+                    currentCount = tmpLowestCount + 0;
+                    number = tmpLowNumber + 0;
+                }
+                bool isThirdLowest = currentCount < result.thirdLowestCount;
+                isThirdLowest = isThirdLowest & (currentCount >= result.secondLowestCount);
+                if (isThirdLowest)
+                {
+                    result.thirdLowestCount = currentCount + 0;
+                    result.thirdLowNumber = number + 0;
                 }
             }
 
@@ -139,8 +181,13 @@ namespace "Day1"
 
             int mutResult = result.highNumber * result.secondHighNumber * result.thirdHighNumber;
             String highestCountText = mutResult.ToStringDec();
-            Console.PrintLine("Mut Result: ");
+            Console.PrintLine("Highest Three multiplied Result: ");
             Console.PrintLine(highestCountText.Content);
+
+            int mutLowestResult = result.lowNumber * result.secondLowNumber * result.thirdLowNumber;
+            String lowestCountText = mutLowestResult.ToStringDec();
+            Console.PrintLine("Lowest Three multiplied Result: ");
+            Console.PrintLine(lowestCountText.Content);
 
             Console.PrintLine("Calculated successfully");
             return 0;
@@ -156,6 +203,13 @@ namespace "Day1"
         int secondHighNumber;
         int ThirdHighestCount;
         int thirdHighNumber;
+
+        int lowestCount;
+        int lowNumber;
+        int secondLowestCount;
+        int secondLowNumber;
+        int thirdLowestCount;
+        int thirdLowNumber;
 
         public this ~()
         {
