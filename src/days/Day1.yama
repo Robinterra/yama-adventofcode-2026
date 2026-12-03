@@ -1,0 +1,165 @@
+namespace "Day1"
+{
+    using "System";
+    using "System.Text";
+    using "System.IO";
+    using "System.Runtime";
+    using "System.Reflection";
+    using "System.Collections";
+    using "System.Runtime.IO";
+
+    public class Day1
+    {
+        #region ctor
+
+        public this new()
+        {
+            return this;
+        }
+
+        public this ~()
+        {
+        }
+
+        #endregion ctor
+
+        /*public RefString GetInput()
+        {
+            
+            this.Data = daten;
+
+            return refstr;
+        }*/
+
+        public int CountLines(RefString input)
+        {
+            int count = 0;
+            bool isnewLine = true;
+            for (int i = 0; i < input.Length; i = i + 1)
+            {
+                if (isnewLine)
+                {
+                    count = count + 1;
+                }
+                int c = input.Data[i];
+                int newLine = '\n' as int;
+                isnewLine = c == newLine;
+            }
+
+            return count;
+        }
+
+        public bool ReadInputNumbers(RefString input, Array array, int lineCount)
+        {
+            let RefString currentLine;
+            let IntParseResult numberResult;
+            for (int i = 0; i < lineCount; i = i + 1)
+            {
+                int lineStart = i * 4;
+                currentLine = input.Substring(lineStart, 3);
+                numberResult = int.ParseDec(currentLine);
+                if (!numberResult.IsSuccess)
+                {
+                    Console.PrintLine(" Failed to parse number from line");
+                    return false;
+                }
+                int number = numberResult.Result;
+                array.Data[i] = number;
+            }
+
+            return true;
+        }
+
+        public bool CountVorkommen(Array numbers, Array vorkommen, NumberCountResult result)
+        {
+            result.HighestCount = 0;
+            result.highNumber = 0;
+            result.SecondHighestCount = 0;
+            result.secondHighNumber = 0;
+            result.ThirdHighestCount = 0;
+            result.thirdHighNumber = 0;
+            for (int i = 0; i < numbers.Size; i = i + 1)
+            {
+                int number = (numbers.Data[i]) as int;
+                int currentCount = (vorkommen.Data[number]) as int;
+                int newCount = currentCount + 1;
+                vorkommen.Data[number] = newCount;
+                if (newCount > result.HighestCount)
+                {
+                    result.HighestCount = newCount + 0;
+                    result.highNumber = number + 0;
+                    continue;
+                }
+                bool isSecondHighest = newCount > result.SecondHighestCount;
+                isSecondHighest = isSecondHighest & (newCount <= result.HighestCount);
+                if (isSecondHighest)
+                {
+                    result.SecondHighestCount = newCount + 0;
+                    result.secondHighNumber = number + 0;
+                    continue;
+                }
+                bool isThirdHighest = newCount > result.ThirdHighestCount;
+                isThirdHighest = isThirdHighest & (newCount <= result.SecondHighestCount);
+                if (isThirdHighest)
+                {
+                    result.ThirdHighestCount = newCount + 0;
+                    result.thirdHighNumber = number + 0;
+                }
+            }
+
+            return true;
+        }
+
+        public int Run()
+        {
+            let NumberCountResult result;
+            int fileflags = FileFlags.ReadOnly;
+            FileStream stream = new FileStream("inputs/day1input.txt", fileflags);
+            stream.ReadNext();
+            ByteArray daten = stream.ReadToEnd();
+            RefString refstr = RefString.Pack(daten as string);
+            Console.PrintLine("Loaded input for Day 1");
+            int lineCount = this.CountLines(refstr);
+
+            Array array = Array.New[lineCount];
+            bool readSuccess = this.ReadInputNumbers(refstr, array, lineCount);
+            if (!readSuccess)
+            {
+                Console.PrintLine("Failed to read input numbers");
+                return 1;
+            }
+
+            Array vorkommen = Array.New[1000];
+            bool countSuccess = this.CountVorkommen(array, vorkommen, result);
+            if (!countSuccess)
+            {
+                Console.PrintLine("Failed to count occurrences");
+                return 1;
+            }
+
+            int mutResult = result.highNumber * result.secondHighNumber * result.thirdHighNumber;
+            String highestCountText = mutResult.ToStringDec();
+            Console.PrintLine("Mut Result: ");
+            Console.PrintLine(highestCountText.Content);
+
+            Console.PrintLine("Calculated successfully");
+            return 0;
+        }
+
+    }
+
+    struct NumberCountResult
+    {
+        int HighestCount;
+        int highNumber;
+        int SecondHighestCount;
+        int secondHighNumber;
+        int ThirdHighestCount;
+        int thirdHighNumber;
+
+        public this ~()
+        {
+
+        }
+    }
+}

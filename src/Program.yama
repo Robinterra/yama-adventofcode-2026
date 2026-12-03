@@ -7,13 +7,25 @@ namespace "Program"
     using "System.Reflection";
     using "System.Collections";
     using "System.Runtime.IO";
+    using "Day1";
 
     public static class Program
     {
 
-        public static int iterator;
-
         static int main(Array array)
+        {
+            Day1 day1 = new Day1();
+
+            int result = day1.Run();
+
+            return 0;
+        }
+
+
+
+
+
+        /*static int TestRun()
         {
             Program.iterator = 0;
             Program.SaveJsonExample();
@@ -143,7 +155,7 @@ namespace "Program"
             Console.PrintLine("Employees Serialisert");
 
             return 0;
-        }
+        }*/
 
     }
 
